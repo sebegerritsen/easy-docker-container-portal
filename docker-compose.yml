@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  link-portal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: link-portal
+    ports:
+      - "5555:5555"
+    volumes:
+      # Mount Docker socket for container management
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    networks:
+      - portal-network
+
+networks:
+  portal-network:
+    driver: bridge
